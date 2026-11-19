@@ -1,6 +1,7 @@
 :root {
   --bg: #040507; --ink: #ece7db; --dim: rgba(236,231,219,.5);
   --pot: #ff5b2e; --astro: #e3c48a; --time: #8fb4ff; --civ: #6fe3c1; --inf: #c9b4ff;
+  --men: #ffd180; --abi: #ff6f91; --vid: #ffc4a3;
   --mono: 'Geist Mono', ui-monospace, monospace;
   --serif: 'Instrument Serif', Georgia, serif;
   --gut: clamp(20px, 6vw, 110px);
@@ -57,9 +58,10 @@ body.ready .hud { opacity: 1; pointer-events: auto; }
 .rail { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); width: min(760px, calc(100vw - 2 * var(--gut)));
   z-index: 5; opacity: 0; transition: opacity 1.2s ease .5s; pointer-events: none; }
 body.ready .rail { opacity: 1; pointer-events: auto; }
-.rail-line { position: absolute; left: 10%; right: 10%; top: 6px; height: 1px; background: rgba(236,231,219,.16); }
+.rail { --stops: 8; } /* the seven pieces and the map */
+.rail-line { position: absolute; left: calc(50% / var(--stops)); right: calc(50% / var(--stops)); top: 6px; height: 1px; background: rgba(236,231,219,.16); }
 .rail-fill { position: absolute; left: 0; top: 0; height: 1px; width: 0; background: rgba(236,231,219,.7); }
-.rail ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+.rail ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--stops), 1fr); position: relative; }
 .rail li { display: flex; justify-content: center; }
 .rail button { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 9px; }
 .rail button i { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--c); background: var(--bg); transition: background .4s, box-shadow .4s, transform .4s; }
@@ -97,6 +99,13 @@ body.ready .rail { opacity: 1; pointer-events: auto; }
   padding: 10px 16px; transition: transform .3s; }
 .enter:hover { border-color: var(--c); box-shadow: 0 0 34px -6px var(--c); }
 .enter:hover span { transform: translateX(3px); }
+/* a piece still on its way (Vida): the same pill, quiet, with nothing to press */
+.enter.soon { padding-left: 18px; border-style: dashed; cursor: default; }
+.enter.soon span { background: none; color: var(--c); border: 1px solid rgba(236,231,219,.22); }
+.enter.soon:hover { border-color: rgba(236,231,219,.28); box-shadow: none; }
+.enter.soon:hover span { transform: none; }
+/* what a piece speaks of, said before entering (Abismo) */
+.note { margin: 22px 0 0; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; opacity: .62; }
 
 /* HORIZONTES as in the profile README: spaced capitals cut by a line of light, the part below the line dim,
    as if under the horizon. Instrument Serif with line-height 1: baseline at .84em, caps .72em tall, so the

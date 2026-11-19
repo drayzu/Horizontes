@@ -13,6 +13,9 @@ import { astro } from './scene/astro';
 import { tiempo } from './scene/tiempo';
 import { civilizacion } from './scene/civilizacion';
 import { infinito } from './scene/infinito';
+import { mente } from './scene/mente';
+import { abismo } from './scene/abismo';
+import { vida } from './scene/vida';
 
 declare global { interface Window { __t0: number; __go?: boolean; renderAt?: (t: number, p: number) => void; sceneReady?: boolean } }
 
@@ -85,12 +88,21 @@ const C2 = new THREE.Vector3(46, 7, -100);
 const C3 = new THREE.Vector3(-58, 20, -100); // depths chosen so the four sit evenly across the map
 const C4 = new THREE.Vector3(30, 14, -205);
 const C5 = new THREE.Vector3(-34, 2, -338);
+// At Mente, the hinge of the series (the first piece that looks inward), the route turns and comes back,
+// so Vida ends near where Espacio began, and the map stays close enough to read every drawing.
+const C6 = new THREE.Vector3(-110, 105, -300); // up and across, so on the map the way back runs above the way out, as near to the eye
+const C7 = new THREE.Vector3(-135, 95, -185);
+const C8 = new THREE.Vector3(-95, 115, -70);
+const MAP = 8; // the last stop
 sky(scene);
-// The journey stops at the pieces (Espacio, Tiempo, Destino, Infinito); the Atlas, the library that serves them all,
+// The journey stops at the seven pieces, from Espacio to Vida; the Atlas, the library that serves them all,
 // shines beside the route instead of on it, and opens straight from the map or the header.
-const pieces = [potencias(scene, C1), astro(scene, C2), tiempo(scene, C3, 2, 5), civilizacion(scene, C4, 3, 5), infinito(scene, C5)];
+const pieces = [
+  potencias(scene, C1), astro(scene, C2), tiempo(scene, C3, 2, MAP), civilizacion(scene, C4, 3, MAP), infinito(scene, C5),
+  mente(scene, C6, 5, MAP), abismo(scene, C7, 6, MAP), vida(scene, C8, 7, MAP),
+];
 const centers = pieces.map(p => p.center);
-const onRoute = [centers[0], centers[2], centers[3], centers[4]];
+const onRoute = centers.filter((_, k) => k !== 1);
 
 const route = (() => { // the path between them, shown on the map
   const curve = new THREE.CatmullRomCurve3(onRoute, false, 'centripetal');
@@ -108,7 +120,7 @@ function stop(center: THREE.Vector3, offset: THREE.Vector3, side: number) { // s
   const right = new THREE.Vector3().crossVectors(fwd, UP).normalize();
   return { pos, target: center.clone().addScaledVector(right, -side) };
 }
-const mid = new THREE.Vector3().addVectors(C1, C5).multiplyScalar(.5).add(new THREE.Vector3(2, 0, 0));
+const mid = [C1, C3, C4, C5, C6, C7, C8].reduce((m, c) => m.add(c), new THREE.Vector3()).divideScalar(7).add(new THREE.Vector3(2, 0, 0));
 const S = mobile || capture ? 0 : 1; // without text beside it, each piece sits in the middle
 const STOPS = [
   stop(C1, new THREE.Vector3(9, 3.5, 44), 10 * S),
@@ -116,19 +128,25 @@ const STOPS = [
   stop(C3, new THREE.Vector3(9, 5, 30), 10 * S),
   stop(C4, new THREE.Vector3(-8, 15, 30), 11 * S),
   stop(C5, new THREE.Vector3(10, 4, 26), 9 * S),
-  { pos: mid.clone().add(new THREE.Vector3(200, 160, 10)), target: mid.clone().add(new THREE.Vector3(-8, -58, 0)) },
+  // on the way back the camera looks at each piece from the side, so the next one stays out of the frame
+  stop(C6, new THREE.Vector3(26, 5, -8), 8.5 * S),
+  stop(C7, new THREE.Vector3(33, 1, 6), 9 * S),
+  stop(C8, new THREE.Vector3(25, 4, -5), 9 * S),
+  { pos: mid.clone().add(new THREE.Vector3(245, 200, 60)), target: mid.clone().add(new THREE.Vector3(-10, -50, 55)) },
 ];
 const LAST_PIECE = STOPS.length - 2;
 if (mobile) { // on a phone the object sits above the text instead of beside it
   for (const s of STOPS.slice(0, LAST_PIECE + 1)) s.target.y -= 4;
-  // and the map looks down the route from behind Espacio, so the series runs up the tall screen
-  STOPS[STOPS.length - 1] = { pos: mid.clone().add(new THREE.Vector3(12, 205, 330)), target: mid.clone().add(new THREE.Vector3(4, -96, -20)) };
+  // Abismo is tall: from further back, so its floor stays above the text too
+  STOPS[6] = stop(C7, new THREE.Vector3(50, 1, 9), 0); STOPS[6].target.y -= 11;
+  // and the map looks down on the route from above Espacio, so the series runs up the tall screen and back down beside itself
+  STOPS[STOPS.length - 1] = { pos: mid.clone().add(new THREE.Vector3(8, 410, 430)), target: mid.clone().add(new THREE.Vector3(8, -60, 50)) };
 }
 const posCurve = new THREE.CatmullRomCurve3(STOPS.map(s => s.pos), false, 'centripetal');
 const tgtCurve = new THREE.CatmullRomCurve3(STOPS.map(s => s.target), false, 'centripetal');
 const LAST = STOPS.length - 1;
 const dwell = (f: number) => .5 - .5 * Math.cos(Math.PI * Math.min(Math.max((f - .14) / .72, 0), 1));
-const BANK = [.10, -.12, .14, -.10, .08];
+const BANK = [.10, -.12, .14, -.10, .12, -.12, .10, .08];
 const INTRO = { pos: C1.clone().add(new THREE.Vector3(.35, .15, 1.4)), target: C1.clone() };
 
 // ------------------------------------------------------------------ scroll and input
@@ -227,7 +245,7 @@ const shade = document.getElementById('shade')!;
 const railBtns = [...document.querySelectorAll<HTMLElement>('.rail button')];
 const railFill = document.getElementById('rail-fill')!;
 const hud = document.querySelector<HTMLElement>('.hud')!;
-const ACCENT = ['ink', 'pot', 'time', 'civ', 'inf', 'ink'];
+const ACCENT = ['ink', 'pot', 'time', 'civ', 'inf', 'men', 'abi', 'vid', 'ink'];
 const labels = [...document.querySelectorAll<HTMLElement>('.lbl')];
 // a few hundred points of each drawing, so its name and its ring follow what is actually seen (the tree, the cone and the galaxy are lopsided)
 const silhouettes = pieces.map(pc => {

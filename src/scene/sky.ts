@@ -24,8 +24,8 @@ export function sky(scene: THREE.Scene) {
     scene.add(points(std(b), `void main(){ emit(position, aSize, aColor, 0.3); }`));
   }
   {
-    const n = Math.round(4000 * Q), b = buffers(n);
-    for (let i = 0; i < n; i++) put(b, i, [-90 + R() * 190, -50 + R() * 100, -300 + R() * 380], mix3(C.ink, C.blue, R() * .5), .06 + R() * .16);
+    const n = Math.round(8500 * Q), b = buffers(n);
+    for (let i = 0; i < n; i++) put(b, i, [-180 + R() * 280, -50 + R() * 210, -370 + R() * 450], mix3(C.ink, C.blue, R() * .5), .06 + R() * .16);
     scene.add(points(std(b), `void main(){ vec3 p = position + vec3(sin(uTime*.07+aSeed*20.), cos(uTime*.09+aSeed*11.), sin(uTime*.05+aSeed*7.)) * .8; emit(p, aSize, aColor, .55); }`));
   }
 }

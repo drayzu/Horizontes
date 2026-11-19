@@ -10,7 +10,7 @@
 <summary><sub>How it's made</sub></summary>
 <br>
 
-- One continuous camera flight in Three.js: scrolling moves the camera between the four pieces of the series: Espacio, Tiempo, Destino and Infinito. The Atlas, the library that serves them, shines beside the route and is always one click away.
+- One continuous camera flight in Three.js: scrolling moves the camera between the seven pieces of the series: Espacio, Tiempo, Destino, Infinito, Mente, Abismo and Vida (coming). At Mente, the first piece that looks inward, the route turns and comes back toward where it began. The Atlas, the library that serves them, shines beside the route and is always one click away.
 - Each piece is drawn in particles at its stop, and entering one dives into it.
 - Everything is particles and shaders, with bloom, a little grain, and a plain list for browsers without WebGL.
 - English and Spanish, with the controls of the other pieces. Keys: `A` autoplay (the camera travels the series by itself and ends on the map), `L` language; the arrows go stop by stop.
