@@ -27,10 +27,6 @@ const capture = params.has('capture'); // ?capture: frames drawn on demand by re
 if (capture && !params.has('ui')) body.classList.add('capture');
 
 applyLang();
-if (import.meta.env.BASE_URL !== '/') { // the DCC copy points back to GitHub Pages instead of to itself
-  const other = $<HTMLAnchorElement>('#other-home');
-  other.href = 'https://drayzu.github.io/'; other.textContent = 'DRAYZU.GITHUB.IO';
-}
 
 // ------------------------------------------------------------------ renderer (or the plain list, without WebGL)
 const canvas = $<HTMLCanvasElement>('#gl');
